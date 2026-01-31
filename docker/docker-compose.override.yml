@@ -1,0 +1,14 @@
+# Development override for docker-compose
+version: '3.8'
+
+services:
+  api:
+    environment:
+      - ENV=development
+      - DB_PATH=/app/db/fraud_logs.db
+    volumes:
+      - ../src:/app/src:ro
+      - ../model:/app/model:ro
+      - ../data:/app/data:ro
+      - fraud_logs:/app/db
+    command: ["uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
